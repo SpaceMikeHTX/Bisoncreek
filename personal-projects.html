@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore personal projects from Bison Creek Media, including an interactive map of regional high school outreach opportunities for Sam Houston State University.">
+  <title>Personal Projects | Bison Creek Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Franklin:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="personal-projects.css">
+</head>
+<body class="personal-page">
+  <a class="skip-link" href="#projects">Skip to projects</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="https://www.bisoncreekmedia.com/" aria-label="Bison Creek Media home">
+        <img class="brand-mark" src="assets/brand/bison-creek-logo.png" alt="">
+        <span class="brand-text">Bison Creek Media</span>
+      </a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="https://www.bisoncreekmedia.com/#services">Services</a>
+        <a href="https://www.bisoncreekmedia.com/portfolio.html">Portfolio</a>
+        <a href="https://www.bisoncreekmedia.com/aviation.html">Aviation</a>
+        <a href="https://www.bisoncreekmedia.com/workshops.html">Workshops</a>
+        <a href="https://www.bisoncreekmedia.com/articles.html">Articles</a>
+        <a href="https://www.bisoncreekmedia.com/#contact" class="nav-cta">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+  <main id="projects">
+    <section class="projects-hero" aria-labelledby="page-title">
+      <img class="projects-hero-photo" src="assets/portfolio/aviation-air-to-air-05.jpg" alt="" fetchpriority="high">
+      <div class="container hero-content">
+        <h1 id="page-title">Personal<br>Projects</h1>
+      </div>
+    </section>
+    <section class="project-section container" aria-labelledby="map-title">
+      <div class="section-rule"><span>SHSU project</span></div>
+      <article class="featured-map">
+        <figure class="project-figure">
+          <img src="assets/personal-projects/outreach-region.svg" width="640" height="425" alt="Map of the eight-county outreach region around Huntsville, Texas.">
+          <figcaption><span>East Texas</span><span class="legend-item"><i aria-hidden="true"></i>Mapped communities</span></figcaption>
+        </figure>
+        <div class="project-copy">
+          <p class="project-kind">Interactive map <span aria-hidden="true">/</span> 2027</p>
+          <h2 id="map-title">SHSU outreach map</h2>
+          <p class="project-summary">I built this map to help Sam Houston State University find high school events where a guest speaker, a booth, or a hands-on media workshop could fit.</p>
+          <dl class="project-stats"><div><dt>Counties</dt><dd>8</dd></div><div><dt>Outreach leads</dt><dd>46</dd></div></dl>
+          <a class="map-button" href="./outreach-map/"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m2.5 5.5 6-2.5 7 3 6-2.5v15l-6 2.5-7-3-6 2.5zM8.5 3v15M15.5 6v15"/></svg>Open the map</a>
+          <details class="project-notes"><summary>About the research</summary>
+            <p>Filter by county, date, or event type to explore opportunities in PR, marketing, journalism, film, and game design. Each record includes a source and an estimate of how SHSU could take part.</p>
+            <p>The map distinguishes events with 2027 dates from leads that still need a date. Markers show the approximate community. The research covers Walker, Houston, Trinity, San Jacinto, Montgomery, Grimes, Polk, and Madison counties.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="projects-footer"><div class="container">
+    <a class="brand" href="https://www.bisoncreekmedia.com/" aria-label="Bison Creek Media home"><img src="assets/brand/bison-creek-logo.png" class="brand-mark" alt=""><span class="brand-text">Bison Creek Media</span></a>
+    <a href="https://www.bisoncreekmedia.com/#contact">Get in touch</a>
+  </div></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

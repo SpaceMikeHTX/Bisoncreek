@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171714">
+  <title>SHSU Outreach Map | Bison Creek Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Franklin:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#filters">Skip to filters</a>
+  <header class="masthead"><div class="shell mast-inner">
+    <a class="brand" href="https://www.bisoncreekmedia.com/"><img src="./assets/bison-creek-logo.png" alt="" width="41" height="41"><span>Bison Creek Media</span></a>
+    <nav aria-label="Bison Creek Media"><a href="https://www.bisoncreekmedia.com/portfolio.html">Portfolio</a><a href="https://www.bisoncreekmedia.com/#contact">Get in touch</a></nav>
+  </div></header>
+  <main>
+    <section class="hero" aria-labelledby="title"><div class="shell hero-inner">
+      <p class="eyebrow">Media &amp; Communication <span>/</span> 2027</p>
+      <h1 id="title">SHSU outreach map</h1>
+    </div></section>
+    <div class="shell content">
+      <form class="filters" id="filters" role="search" aria-label="Filter outreach opportunities">
+        <label>County<select id="county"><option value="all">All eight counties</option>
+                <option>Walker</option>
+                <option>Houston</option>
+                <option>Trinity</option>
+                <option>San Jacinto</option>
+                <option>Montgomery</option>
+                <option>Grimes</option>
+                <option>Polk</option>
+                <option>Madison</option></select></label>
+        <label>Date<select id="date"><option value="all">All dates & leads</option>
+                <option value="dated">Dated in 2027</option>
+                <option value="2027-01">January 2027</option>
+                <option value="2027-02">February 2027</option>
+                <option value="2027-03">March 2027</option>
+                <option value="2027-04">April 2027</option>
+                <option value="2027-05">May 2027</option>
+                <option value="2027-06">June 2027</option>
+                <option value="2027-07">July 2027</option>
+                <option value="2027-08">August 2027</option>
+                <option value="2027-09">September 2027</option>
+                <option value="2027-10">October 2027</option>
+                <option value="2027-11">November 2027</option>
+                <option value="2027-12">December 2027</option>
+                <option value="undated">2027 date not announced</option>
+                <option value="prior">Earlier dated events</option></select></label>
+        <label>Event type<select id="type"><option value="all">All event types</option></select></label>
+        <label>Search<input type="search" id="search" placeholder="School, event, or topic"></label>
+        <button class="reset" id="reset" type="reset">Reset filters</button>
+      </form>
+      <div class="workspace">
+        <section class="map-panel" aria-labelledby="regional-title">
+          <div class="panel-head"><h2 id="regional-title">Regional map</h2>
+            <div class="map-tools">
+              <label class="sr-only" for="mapStyle">Map view</label>
+              <select id="mapStyle"><option value="counties">County view</option><option value="streets">Street view</option></select>
+              <button type="button" id="fitMap">Fit map</button>
+            </div>
+          </div>
+          <div class="map-wrap"><div id="map" aria-label="Interactive map of East Texas outreach opportunities"></div>
+            <div class="map-fallback" id="fallback" role="status" hidden></div>
+          </div>
+          <div class="legend" aria-label="Map legend"><span><i class="key dated"></i>2027 date listed</span><span><i class="key prospect"></i>Date to confirm</span><span class="group-key">Numbers show leads per community</span></div>
+          <p class="map-note"><strong id="geoCount">—</strong> mapped by approximate community. Virtual events and leads without a verified location appear in the list.</p>
+        </section>
+        <section class="results" aria-labelledby="results-title">
+          <div class="panel-head results-head"><h2 id="results-title">Outreach leads</h2><span class="count" id="countAll">46</span></div>
+          <p id="summary" class="list-summary" role="status" aria-live="polite"></p>
+          <div id="list" class="list" tabindex="0" aria-label="Matching outreach leads"></div>
+        </section>
+      </div>
+      <footer><span>Sam Houston State University · Media &amp; Communication</span><span>Research updated November 30, 2026</span></footer>
+    </div>
+  </main>
+  <dialog id="detailDialog" aria-labelledby="modalTitle">
+    <button id="closeModal" type="button" class="close" aria-label="Close event details" autofocus>×</button>
+    <div id="detail"></div>
+  </dialog>
+  <script src="./data.js"></script>
+  <script src="./counties.js"></script>
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
