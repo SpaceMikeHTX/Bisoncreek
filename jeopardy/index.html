@@ -34,6 +34,7 @@ h1,h2,h3,p{margin:0}
 .brandmark{display:grid;place-items:center;background:var(--royal);border-radius:9px;width:39px;height:39px;color:#ffffff}
 .brandmark svg{width:31px;height:29px}
 .bar nav{gap:9px}
+.download-offline{color:var(--gold);text-decoration:none;white-space:nowrap}
 .navbtn,.quiet,.btn{justify-content:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:8px;font-size:14px;font-weight:650;min-height:39px;padding:8px 14px}
 .navbtn:hover,.quiet:hover,.btn:not(.primary):hover,.iconbtn:hover,.menu button:hover{background:#293761}
 .menuBtn{background:#27335d;border-color:#53638d}
@@ -304,8 +305,13 @@ summary{cursor:pointer;font-weight:650}
   .live-tools { padding: 10px; align-items: flex-start; }
   .live-tools p { font-size: 12px; }
 }
+
+@media (max-width: 840px) {
+  .bar { flex-wrap: wrap; padding-block: 10px; gap: 8px 16px; }
+  .bar nav { flex-wrap: wrap; }
+}
 </style></head><body>
-<header class="top"><div class="wrap bar"><div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 36"><path d="M3 6h26l-4 6H7zm4 9h24l-4 6H11zm4 9h24l-4 6H15z" fill="currentColor"/><path d="m28 6 8 0-4 6h-8z" fill="#ffcc72"/></svg></span><span>Bison Creek <b>Game Room</b></span></div><nav aria-label="Game tools"><button class="navbtn" id="editorBtn"><i data-i="edit"></i><span>Edit board</span></button><button class="navbtn" id="importBtn"><i data-i="import"></i><span>Import Word</span></button><div class="menuwrap"><button class="navbtn menuBtn" id="menuBtn" aria-label="Game menu" aria-expanded="false" aria-controls="menu"><i data-i="menu"></i><span>Game menu</span></button><div id="menu" class="menu" hidden></div></div></nav></div></header>
+<header class="top"><div class="wrap bar"><div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 36"><path d="M3 6h26l-4 6H7zm4 9h24l-4 6H11zm4 9h24l-4 6H15z" fill="currentColor"/><path d="m28 6 8 0-4 6h-8z" fill="#ffcc72"/></svg></span><span>Bison Creek <b>Game Room</b></span></div><nav aria-label="Game tools"><button class="navbtn" id="editorBtn"><i data-i="edit"></i><span>Edit board</span></button><button class="navbtn" id="importBtn"><i data-i="import"></i><span>Import Word</span></button><a class="navbtn download-offline" id="offlineDownload" href="./index.html" download="Bison-Creek-Jeopardy.html"><i data-i="save"></i><span>Download offline copy</span></a><div class="menuwrap"><button class="navbtn menuBtn" id="menuBtn" aria-label="Game menu" aria-expanded="false" aria-controls="menu"><i data-i="menu"></i><span>Game menu</span></button><div id="menu" class="menu" hidden></div></div></nav></div></header>
 <main class="wrap main"><section class="heading"><div><h1 id="gameTitle"></h1><p class="meta" id="gameMeta"></p></div><button class="quiet present" id="fullBtn"><i data-i="expand"></i> Full screen</button></section>
 <section id="liveTools" class="live-tools" aria-label="Live board editor" hidden>
   <div><strong>Editing live board</strong><p>Click a tile to edit it. Drag a dotted handle to swap tiles. Click a category name to rename it.</p></div>
@@ -801,6 +807,10 @@ function status(){const msg=problems(),el=$('#reviewStatus');el.textContent=msg|
 $('#reviewCards').oninput=e=>{const el=e.target;for(const [field,p] of [['cat','rc'],['value','rv'],['q','rq'],['a','ra'],['include','inc']])if(el.dataset[p]!==undefined){const i=+el.dataset[p];rows[i][field]=field==='include'?el.checked:field==='value'?+el.value:el.value;if(field==='include')el.closest('article').classList.toggle('off',!el.checked);break}status()};
 $('#imTitle').oninput=status;$('#autoValues').onclick=()=>{const counts=new Map();rows.forEach((r,i)=>{if(!r.include)return;const k=r.cat.trim().toLowerCase(),n=(counts.get(k)||0)+1;counts.set(k,n);r.value=n>10?0:n*100;$('[data-rv="'+i+'"]').value=String(r.value)});status()};$('#makeGame').onclick=()=>{if(problems())return;const active=rows.filter(r=>r.include),depth=Math.max(...active.map(r=>r.value/100)),ng=newGame($('#imTitle').value.trim(),depth,1);ng.teams=copy(g.teams);ng.categories=[];const groups=new Map();for(const r of active){const k=r.cat.trim().toLowerCase();if(!groups.has(k)){const c={name:r.cat.trim(),cards:Array.from({length:depth},()=>cell())};groups.set(k,c);ng.categories.push(c)}groups.get(k).cards[r.value/100-1]=cell(r.q.trim(),r.a.trim())}g=ng;persist();render();closeDialog(true);say('Imported game is ready.')};status()}
 
+// A renamed offline file can still download a copy of itself.
+if (window.location?.protocol === 'file:') {
+  $('#offlineDownload').href = window.location.href.split('#')[0];
+}
 function exportGame(){const blob=new Blob([JSON.stringify({format:'bison-creek-game',version:1,game:g},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(g.title.replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-')||'Game')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);say('Game file exported, including current scores.')}
 function savedGames(){let available=db.games;try{if(!volatile)available=readDB().games}catch{}const sorted=[...available].sort((a,b)=>b.updated-a.updated);show(head('Saved games','Open a board to resume its round.')+'<div class="body">'+sorted.map((x,i)=>{const s=stats(x);return '<div class="savedrow"><div><strong>'+h(x.title)+'</strong><p>'+s.done+' / '+s.total+' clues played · '+h(new Date(x.updated).toLocaleDateString())+'</p></div><button class="btn" data-saved="'+i+'">'+(x.id===g.id?'Current game':'Open')+'</button></div>'}).join('')+'</div>','narrow');$$('[data-saved]').forEach(el=>el.onclick=()=>{g=copy(sorted[+el.dataset.saved]);selectedTeam='';persist();render();closeDialog(true)})}
 function blankGame(){show(head('Create a blank game','Your current board and scores will stay in Saved games.')+'<div class="body"><label class="field">Game title<input id="newTitle" value="Classroom Jeopardy!"></label><div class="edpair" style="margin-top:12px"><label class="field">Rows<select id="newRows">'+options(5)+'</select></label><label class="field">Categories<select id="newCols">'+options(5)+'</select></label></div><p id="newErr" class="err"></p></div><div class="dfoot">'+btn('createBlank','Create and edit board','primary')+'</div>','narrow');$('#createBlank').onclick=()=>{const title=$('#newTitle').value.trim();if(!title){$('#newErr').textContent='Enter a game title.';return}const ng=newGame(title,+$('#newRows').value,+$('#newCols').value);ng.teams=copy(g.teams);g=ng;persist();render();openEditor()}}
