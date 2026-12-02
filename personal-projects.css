@@ -56,3 +56,36 @@
  .projects-footer .brand-text { font-size:.78rem; }
  .project-figure .legend-item { font-size:.72rem; }
 }
+
+.game-preview {
+  box-sizing:border-box;
+  width:100%;
+  padding:clamp(.75rem,2vw,1.75rem);
+  background:linear-gradient(135deg,#121c49,#251a42);
+}
+.board-mini {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:3px;
+  padding:5px;
+  background:#06091b;
+}
+.board-mini span {
+  display:grid;
+  place-items:center;
+  min-height:clamp(31px,3.25vw,53px);
+  background:linear-gradient(145deg,#2040c4,#0b209a);
+  color:#ffcc72;
+  font:800 clamp(.85rem,1.65vw,1.5rem)/1 Inter,Arial,sans-serif;
+  text-shadow:1px 2px 1px #040c45;
+}
+.board-mini .board-category {
+  padding:.3rem .1rem;
+  color:white;
+  background:#122690;
+  text-align:center;
+  font-size:clamp(.56rem,.9vw,.86rem);
+  line-height:1.15;
+}
+.game-links { display:flex; align-items:center; gap:1.15rem; flex-wrap:wrap; }
+.download-game { color:#484437; font-weight:650; text-decoration:underline; text-underline-offset:.2em; }
