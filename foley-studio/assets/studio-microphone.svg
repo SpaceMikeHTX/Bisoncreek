@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" fill="none">
+  <title>Suspended studio microphone</title>
+  <desc>Original monochrome vector illustration for Foley Studio. A large metal microphone in a shock mount with a trailing cable.</desc>
+  <defs>
+    <pattern id="grille" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M0 1h9M0 4.5h9" stroke="#a9b8c6" stroke-width=".9"/><path d="M2 0v7M6.5 0v7" stroke="#536372" stroke-width=".7"/></pattern>
+    <pattern id="rib" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M1 0v8" stroke="#718391" stroke-width="1"/></pattern>
+    <clipPath id="head"><rect x="200" y="94" width="174" height="235" rx="80"/></clipPath>
+  </defs>
+  <path d="M481 0v174l-42 31" stroke="#5d7080" stroke-width="10"/><path d="M481 0v174l-42 31" stroke="#b0bfca" stroke-width="2"/>
+  <g transform="rotate(17 300 290)">
+    <path d="M289 484v44c0 28-86 17-86 64s112 48 112 68" stroke="#05090d" stroke-width="13"/><path d="M289 484v44c0 28-86 17-86 64s112 48 112 68" stroke="#435667" stroke-width="2"/>
+    <rect x="272" y="457" width="34" height="42" rx="3" fill="#111a22" stroke="#8b9dab" stroke-width="2"/>
+    <path d="M277 468h24m-24 6h24m-24 6h24" stroke="#607483" stroke-width="2"/>
+    <path d="M169 275v104c0 58 50 92 119 92s124-34 124-92V275" stroke="#05080c" stroke-width="20"/>
+    <path d="M169 275v104c0 58 50 92 119 92s124-34 124-92V275" stroke="#758897" stroke-width="10"/>
+    <path d="M173 275v104c0 55 49 86 115 86s120-31 120-86V275" stroke="#d4dee6" stroke-width="1.5"/>
+    <rect x="198" y="91" width="179" height="350" rx="80" fill="#1c2935" stroke="#bbc9d4" stroke-width="2"/>
+    <rect x="200" y="94" width="174" height="235" rx="80" fill="#687b8b"/>
+    <g clip-path="url(#head)"><path d="M197 91h183v244H197z" fill="url(#grille)"/><path d="M205 85v257m10-257v257m18-257v257m116-257v257m18-257v257" stroke="#d2dde5" stroke-width="2"/><path d="M238 84h98v260h-98z" fill="#0b1119" opacity=".21"/><path d="M244 84h8v260h-8z" fill="#cad8e1" opacity=".17"/><path d="M351 84h23v260h-23z" fill="#050b12" opacity=".38"/></g>
+    <path d="M207 307h160v17H207z" fill="#8799a7"/><path d="M205 309h165M205 321h165" stroke="#e2eaf0" stroke-width="1.2"/>
+    <path d="M205 328h165v40c0 46-36 73-83 73s-82-27-82-73z" fill="#273746"/><path d="M216 331h10v52c0 22 10 35 17 41" stroke="#b2c2cf" stroke-width="3"/><path d="M350 331v50c0 23-8 36-17 45" stroke="#0c131b" stroke-width="15"/>
+    <rect x="251" y="346" width="73" height="35" rx="1" fill="#14202c" stroke="#5f7384"/><path d="M262 356h51m-51 6h31m-31 7h44" stroke="#a9bdcc" stroke-width="1.3"/>
+    <path d="M171 281 217 335m190-54-48 54m-188 50 56-35m180 35-57-35" stroke="#0b1118" stroke-width="7"/>
+    <path d="M171 281 217 335m190-54-48 54m-188 50 56-35m180 35-57-35" stroke="#8c9eac" stroke-width="2"/>
+    <ellipse cx="289" cy="336" rx="127" ry="39" stroke="#0a1118" stroke-width="16"/><ellipse cx="289" cy="333" rx="127" ry="39" stroke="#8599a9" stroke-width="7"/>
+    <path d="M164 329c9 52 243 61 251 2" stroke="#d0dce5" stroke-width="1.5"/>
+    <path d="m180 311 44 89m174-89-44 89m-174-89 46 18m172-18-47 18" stroke="#050b12" stroke-width="6"/><path d="m180 311 44 89m174-89-44 89m-174-89 46 18m172-18-47 18" stroke="#aabac7" stroke-width="1.3"/>
+    <circle cx="169" cy="294" r="13" fill="#18232e" stroke="#9baebd" stroke-width="2"/><circle cx="410" cy="294" r="13" fill="#18232e" stroke="#9baebd" stroke-width="2"/>
+    <circle cx="169" cy="294" r="5" fill="#0a1016"/><circle cx="410" cy="294" r="5" fill="#0a1016"/>
+    <path d="M422 282h55v23h-55z" fill="#344757" stroke="#a8bac7" stroke-width="1.5"/><path d="M443 280h23v27h-23z" fill="url(#rib)"/>
+  </g>
+</svg>
