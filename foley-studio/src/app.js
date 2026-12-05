@@ -91,11 +91,11 @@ function render() {
   $('secondary-button').textContent = phase === 'ready' ? '▶ Review this take' : phase === 'review' ? 'Review playing…' : '↻ Watch section again';
   $('control-hint').textContent = phase === 'recording' ? 'Stop discards this take. Accepted sounds stay safe.' : phase === 'countdown' ? 'Stop cancels the countdown.' : phase === 'final' ? 'Original soundtrack muted. Enjoy your Foley.' : phase === 'ready' ? 'Want another take? Choose Retry this sound.' : s.paused ? 'Playback paused. Resume when ready.' : isSetup ? 'Ready when you are.' : 'Stop returns to preparation. Accepted sounds stay safe.';
   $('screen-status').textContent = capturing ? 'MICROPHONE / RECORDING' : phase === 'review' || phase === 'final' ? 'YOUR RECORDED SOUND' : 'SILENT ORIGINAL';
-  if (s.mediaState === 'loading') $('screen-status').textContent = 'LOADING LOCAL VIDEO';
+  if (s.mediaState === 'loading') $('screen-status').textContent = 'LOADING VIDEO';
   if (s.mediaState === 'error') $('screen-status').textContent = 'VIDEO UNAVAILABLE';
   $('media-error').hidden = s.mediaState !== 'error';
   $('media-error-message').textContent = s.mediaError;
-  $('video-badge').textContent = preset.id === 'little-departure' ? 'ORIGINAL PLACEHOLDER / SILENT' : 'LOCAL EDIT / ORIGINAL AUDIO MUTED';
+  $('video-badge').textContent = 'ORIGINAL AUDIO MUTED';
   $('audio-label').textContent = phase === 'review' || phase === 'final' ? 'Your effects · original muted' : 'Original audio muted';
   if (modeLocked()) $('control-hint').textContent += ' Stop before switching modes.';
   if (phase === 'final' || complete) {
@@ -374,7 +374,7 @@ function mediaFailure(message) {
 $('video').addEventListener('loadedmetadata', () => {
   const video = $('video'), expected = studio.session.preset.expectedMedia;
   if (expected && (Math.abs(video.duration - expected.duration) > expected.tolerance || video.videoWidth !== expected.width || video.videoHeight !== expected.height)) {
-    mediaFailure(`This video does not match the supplied edit. Expected about ${expected.duration} seconds at ${expected.width}×${expected.height}. Put the exact, untrimmed MP4 at ${studio.session.preset.video}, then retry video load.`); return;
+    mediaFailure(`This video does not match the supplied edit. Expected about ${expected.duration} seconds at ${expected.width}×${expected.height}. Reload Foley Studio and try again.`); return;
   }
   studio.mediaState = 'ready'; studio.mediaError = ''; render();
 });
