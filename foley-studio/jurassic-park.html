@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0F14">
+  <meta name="description" content="Create the sounds behind the scene. Record six sound effects for the Jurassic Park T. rex encounter and play back your soundtrack.">
+  <title>Jurassic Park: T. rex Encounter | Foley Studio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/laptop.css">
+  <link rel="stylesheet" href="src/review.css">
+</head>
+<body data-view="landing" data-phase="setup">
+  <header class="topbar">
+    <button id="home-button" class="brand" aria-label="Foley Studio welcome screen"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>FOLEY<span>STUDIO</span></button>
+    <div class="header-preset" id="header-preset" hidden><span class="eyebrow">CURRENT FILM</span><span id="preset-title">Jurassic Park: T. rex Encounter</span><span id="preset-subtitle">1 minute 55 seconds · 6 sounds · movie audio between cues</span></div>
+    <div class="header-actions"><span class="session-tag"><span class="dot"></span> LOCAL SESSION</span><button id="setup-button" class="button quiet" hidden><span aria-hidden="true">⚙</span> Instructor setup</button><span class="reset-divider" id="reset-divider" hidden></span><button id="reset-button" class="button outline" hidden><span aria-hidden="true">↺</span> New group</button></div>
+  </header>
+  <div id="notice" class="notice" role="alert" hidden></div>
+  <main id="landing-screen" class="landing" aria-labelledby="landing-title">
+    <div class="landing-hero">
+      <div class="hero-copy">
+        <p class="eyebrow hero-kicker"><span class="registration" aria-hidden="true">+</span> STUDENT SHOWCASE / SOUND DESIGN</p>
+        <h1 id="landing-title" class="display-title" tabindex="-1">FOLEY<br>STUDIO<span class="title-period">.</span></h1>
+        <p class="hero-subtitle">Jurassic Park: T. rex Encounter</p>
+        <p class="hero-description">Record six sound effects for the T. rex encounter, then watch the scene with your own soundtrack.</p>
+        <div class="hero-actions"><button id="enter-button" class="button primary enter-button">Enter the Studio <span aria-hidden="true">↗</span></button><button id="landing-original" class="button outline">Watch Original</button><button id="landing-setup-button" class="landing-setup">Instructor Setup <span aria-hidden="true">↗</span></button></div>
+      </div>
+      <figure class="hero-art">
+        <div class="art-header"><span>THE ART OF MAKING SOUND</span><span aria-hidden="true">↗</span></div>
+        <img src="assets/studio-microphone.svg" alt="Original monochrome illustration of a suspended studio microphone and its cable" width="600" height="660" fetchpriority="high">
+        <figcaption><span>EVERYDAY OBJECTS.<br>EXTRAORDINARY SOUNDS.</span><span class="art-cross" aria-hidden="true">+</span></figcaption>
+      </figure>
+    </div>
+    <div class="landing-bottom"><ol class="landing-steps"><li><span class="step-number">01</span><div><h2>Watch the scene</h2><p>See the action. Imagine the sound.</p></div></li><li><span class="step-number">02</span><div><h2>Make the sounds</h2><p>Everyday props. Your own performance.</p></div></li><li><span class="step-number">03</span><div><h2>Hear your movie</h2><p>Your soundtrack, on the big screen.</p></div></li></ol><div class="landing-footnote"><span><a href="../personal-projects.html#foley-studio">Back to Personal Projects</a></span><span>RECORDINGS STAY IN THIS TAB · NO UPLOADS</span></div></div>
+  </main>
+  <main id="activity-screen" class="activity" aria-labelledby="activity-title" hidden>
+    <div id="original-heading" class="original-heading" hidden><div><p class="eyebrow">THE ORIGINAL FILM</p><h1>WATCH ORIGINAL<span>.</span></h1></div><button id="back-foley" class="button outline">← Back to Foley Studio</button></div>
+    <div class="activity-heading"><div><p class="eyebrow">THE SOUNDSTAGE</p><h1 id="activity-title" tabindex="-1">BUILD THE SOUNDTRACK<span>.</span></h1></div><ol class="workflow" aria-label="Cue activity stages"><li id="stage-watch"><span>01</span> Preview</li><li class="stage-arrow" aria-hidden="true">→</li><li id="stage-ready"><span>02</span> Get Ready</li><li class="stage-arrow" aria-hidden="true">→</li><li id="stage-create"><span>03</span> Record</li><li class="stage-arrow" aria-hidden="true">→</li><li id="stage-play"><span>04</span> Review</li></ol></div>
+    <div class="studio-grid">
+      <section class="screen-panel" aria-label="Video and cue progress">
+        <div class="panel-top"><span class="eyebrow"><span class="monitor-mark" aria-hidden="true"></span> PICTURE MONITOR</span><span id="screen-status" class="screen-status">SILENT ORIGINAL</span></div>
+        <div id="player-frame" class="player-frame"><div class="video-shell">
+          <video id="video" muted playsinline preload="metadata" poster="assets/jurassic-park-poster.png" disablepictureinpicture aria-label="Jurassic Park: T. rex Encounter"></video>
+          <div id="media-error" class="media-error" role="alert" hidden><h2>Video unavailable</h2><p id="media-error-message"></p><button id="reload-media" class="button outline">Retry video load</button></div>
+          <div id="countdown" class="countdown" hidden aria-live="assertive"><span class="countdown-label">STAND BY</span><span id="count-number">3</span><p>Get your props ready</p></div>
+          <span class="video-badge" id="video-badge">ORIGINAL AUDIO MUTED</span>
+          <div class="recording-badge" id="recording-badge" hidden role="status"><span></span> Recording</div>
+        </div>
+        <div class="transport"><span id="time-label">00:00 <span>/ 01:55</span></span><div class="timeline" aria-label="Video progress"><div class="timeline-cues" id="timeline-cues"></div><div id="playhead" class="playhead"></div></div><span class="muted-label" id="audio-label">Original audio muted</span></div>
+        <section id="review-controls" class="review-controls" aria-label="Playback review" hidden>
+          <div class="review-heading"><strong id="review-mode-label">YOUR VERSION</strong><output id="review-time" for="review-seek">00:00.0 / 01:55.4</output></div>
+          <label class="seek-label" for="review-seek">Playback timeline — drag or use arrow keys to seek</label>
+          <input id="review-seek" class="review-seek" type="range" min="0" max="115.367" step="0.01" value="0" aria-label="Playback position" aria-description="Arrow keys seek one second. Shift plus arrow seeks five seconds. Home and End seek to the beginning and end.">
+          <div id="review-cue-track" class="review-cue-track" aria-hidden="true"></div>
+          <div class="review-buttons"><button id="review-play" class="button primary">▶ Play Your Version</button><button id="review-restart" class="button outline">↺ Restart</button><button id="fullscreen-button" class="button quiet">⛶ Fullscreen</button></div>
+          <div class="audio-controls"><label>Movie volume <input id="movie-volume" type="range" min="0" max="100" value="80" aria-label="Original movie volume"></label><button id="movie-mute" class="button quiet" aria-pressed="false">Mute movie</button><label id="effects-volume-label">Student effects <input id="effects-volume" type="range" min="0" max="100" value="80" aria-label="Student effects volume"></label><button id="effects-mute" class="button quiet" aria-pressed="false">Mute effects</button></div>
+          <div id="section-controls" class="section-controls">
+            <p class="eyebrow">REPLAY A CUE</p><div id="review-markers" class="review-markers" aria-label="Sound-effect cue markers"></div>
+            <div class="cue-replay"><span id="selected-cue-label"></span><button id="replay-cue" class="button outline">Replay This Cue</button></div>
+            <p class="eyebrow">REPLAY A SECTION</p><div class="section-actions"><button id="set-section-start" class="button quiet">Set Start</button><output id="section-start">00:00.0</output><button id="set-section-end" class="button quiet">Set End</button><output id="section-end">01:55.4</output><button id="play-section" class="button outline">Play Section</button><button id="clear-section" class="button quiet">Clear Section</button></div><p id="section-status" class="field-help" role="status"></p>
+          </div>
+        </section></div>
+        <div class="cue-heading"><span class="eyebrow">SOUND CUES</span><span id="accepted-count">0 of 6 sounds accepted</span></div>
+        <div id="cue-list" class="cue-list" aria-label="Sound cues"></div>
+      </section>
+      <section class="direction-panel" aria-label="Current activity">
+        <div class="direction-body"><div class="direction-top"><span id="phase-label" class="eyebrow">BEFORE THE FIRST TAKE</span><span id="cue-duration" class="duration-tag">6 SOUNDS</span></div>
+          <div class="cue-identity"><span id="cue-number" aria-hidden="true">00</span><div id="direction-icon" class="direction-icon" aria-hidden="true"></div></div>
+          <h2 id="instruction-title">Every sound<br>starts here.</h2>
+          <p id="instruction">Watch a short scene, record each sound, then hear your work come together.</p>
+          <div id="props-box" class="props-box"><span class="eyebrow" id="props-label">ON YOUR PROP TABLE</span><p id="props">Gather the suggested everyday props for this film.</p></div>
+          <div id="take-status" class="take-status" role="status" aria-live="polite"></div>
+          <div class="primary-actions"><button id="primary-button" class="button primary large">Start activity <span aria-hidden="true">→</span></button><button id="complete-original" class="button outline large" hidden>Watch Original</button><p id="mode-switch-help" class="field-help" hidden>Stop the countdown or recording before switching modes.</p><button id="secondary-button" class="button outline large" hidden></button><button id="retry-button" class="button quiet large" hidden>↺ Retry this sound</button><button id="complete-reset-button" class="button outline large" hidden>↺ New group</button><button id="return-button" class="text-button" hidden>Back to completed soundtrack</button></div>
+        </div>
+        <div class="mic-panel"><div class="mic-top"><span><span id="mic-dot" class="mic-dot"></span><b id="mic-state">Microphone idle</b></span><button id="mic-check" class="text-button">Check microphone</button></div><meter id="level-meter" min="0" max="1" value="0" aria-label="Microphone input level"></meter><p id="mic-help">Check your input before the first group.</p></div>
+      </section>
+    </div>
+    <section class="control-bar" aria-label="Instructor playback controls"><div><span class="eyebrow">SESSION CONTROL</span><span id="control-hint">Ready when you are.</span></div><div class="transport-buttons"><button id="pause-button" class="button outline" disabled>Ⅱ Pause</button><button id="stop-button" class="button stop" disabled><span aria-hidden="true">■</span> Stop</button></div></section>
+    <footer class="activity-footer"><span>LOCAL / PRIVATE <span class="footer-rule" aria-hidden="true"></span> Refreshing or closing clears this group’s recordings.</span><span><a href="../personal-projects.html#foley-studio">Back to Personal Projects</a></span></footer>
+  </main>
+  <dialog id="setup-dialog" aria-labelledby="setup-title"><form id="setup-form"><div class="dialog-heading"><p class="eyebrow">INSTRUCTOR SETUP</p><button type="button" id="close-setup" class="icon-button" aria-label="Close setup">×</button></div><h2 id="setup-title">PREPARE THE STAGE.</h2><p>Settings stay ready between groups. Microphone access starts only when you check or record.</p><select id="preset-select" aria-label="Video preset" hidden></select><p class="field-help" id="preset-credit"></p><details class="preset-notes"><summary>Cue timing &amp; instructor notes</summary><ol id="preset-cue-notes"></ol></details><label for="input-select">Microphone input</label><select id="input-select"><option value="">Default input</option></select><p class="field-help">Run a microphone check in the studio to reveal available device names.</p><label for="volume">Playback volume <output id="volume-value">80%</output></label><input type="range" id="volume" min="0" max="100" value="80"><p class="field-help">Sets student-effect volume. Movie volume and mute are separate in playback review.</p><p class="setup-warning">Use desktop Chrome for the recording activity.</p><button class="button primary large" type="submit">Save setup <span aria-hidden="true">✓</span></button></form></dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><p class="eyebrow">SESSION RESET</p><h2 id="reset-title">NEXT GROUP. FRESH TAKE.</h2><p>This clears this group’s accepted sounds and unfinished takes. Your video and settings stay ready.</p><div class="dialog-actions"><button id="cancel-reset" class="button outline large">Keep this group</button><button id="confirm-reset" class="button primary large">Clear & start fresh</button></div></dialog>
+  <noscript>Enable JavaScript to use Foley Studio.</noscript>
+  <script type="module" src="src/jurassic-park.js"></script>
+</body>
+</html>

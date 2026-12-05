@@ -1,0 +1,37 @@
+// All paths are local. Cue IDs must be unique and ranges must not overlap.
+export const presets = [{
+  id: 'jurassic-trex',
+  title: 'Jurassic Park: T. rex Encounter',
+  subtitle: '1 minute 55 seconds · 6 sounds · movie audio between cues',
+  video: 'assets/jurassic-park-edit.mp4',
+  poster: 'assets/jurassic-park-poster.png',
+  duration: 115.367,
+  expectedMedia: { duration: 115.367, tolerance: 0.15, width: 1280, height: 720 },
+  credit: 'Scene excerpt from Jurassic Park.',
+  cues: [
+    { id: 'thunder', title: 'Thunder at the window', start: 1.5, end: 5.5,
+      action: 'The dinosaur’s eye appears beside Lex and the image brightens.',
+      props: 'Thunder tube.',
+      instruction: 'Make a thunder crash as the dinosaur’s eye appears, then let it rumble away.',
+      performanceTarget: 2.3,
+      instructorNote: 'This is a creative added effect, not a confirmed thunder event in the original soundtrack.', icon: 'studio' },
+    { id: 'screams', title: 'Frightened screams', start: 26.5, end: 28.9,
+      action: 'Lex and Tim react in fear.', props: 'Voice; one or two students.',
+      instruction: 'Match the children’s reactions with a short gasp or scream. Keep your voice comfortable.', icon: 'studio' },
+    { id: 'roof', title: 'The roof crunches', start: 40.8, end: 44.2,
+      action: 'The transparent roof panel buckles inward.', props: 'Foil baking tray or stiff cellophane, plus a padded thump.',
+      instruction: 'Make a sharp crunch as the roof bends, followed by smaller crackles.', icon: 'paper' },
+    { id: 'rollover', title: 'The car rolls over', start: 65.2, end: 68.5,
+      action: 'The vehicle tips onto its side and rolls onto its roof.',
+      props: 'Small cardboard box containing wooden blocks, gently rolled onto a folded towel.',
+      instruction: 'Follow the car with heavy clunks and a short rattle as it lands.',
+      instructorNote: 'The end includes a short effects tail across the cut to Grant.', icon: 'studio' },
+    { id: 'flare-case', title: 'Open the flare case', start: 85.5, end: 89.8,
+      action: 'Grant rummages through objects, opens the case, and takes a flare.',
+      props: 'Paper, a small latching case, and a marker. No real flare or flame.',
+      instruction: 'Rustle the items, click the case open, and pick up the flare in time with his hands.', icon: 'keys' },
+    { id: 'roar', title: 'The dinosaur roars', start: 104.8, end: 107.3,
+      action: 'The T. rex opens its jaws toward Grant’s glowing flare.', props: 'Voice.',
+      instruction: 'Roar as the dinosaur opens its mouth, then fade as it closes. Make it scary or funny without straining your voice.', icon: 'studio' }
+  ]
+}];
